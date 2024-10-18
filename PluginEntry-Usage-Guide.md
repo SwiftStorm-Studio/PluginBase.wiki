@@ -188,7 +188,3 @@ Language files are stored in the `lang` directory and are automatically updated 
 
 ---
 
-## Conclusion
-
-`PluginEntry` streamlines plugin development by offering a robust foundation with essential features like event handling, update checking, and metrics, all within an event-driven architecture. By leveraging the lifecycle events and modular design, developers can focus on building their plugin’s core functionality without having to reinvent common tasks.
-
