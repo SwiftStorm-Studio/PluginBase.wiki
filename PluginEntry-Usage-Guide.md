@@ -20,6 +20,11 @@ To get started with `PluginEntry`, your plugin class should extend `PluginEntry`
 ```kotlin
 class MyPlugin : PluginEntry(
     id = "myplugin",
+    /**
+     * This package name is used for event bus initialization and translation key detection.
+     *
+     * You should set the package name of the main class of your plugin.
+     */
     packageName = "com.example.myplugin",
     isDebug = false,
     enableMetrics = true,
