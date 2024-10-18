@@ -8,6 +8,9 @@ The system is designed to simplify the process of adding translations for differ
 - [Defining Message Keys](#defining-message-keys)
   - [Basic Structure](#basic-structure)
   - [Example](#example)
+- [MessageKey Interface Methods](#messagekey-interface-methods)
+  - [`c()`: Default Message (Fallback)](#c-default-message-fallback)
+  - [`t(Player)`: Localized Message for Players](#tplayer-localized-message-for-players)
 - [LanguageManager](#languagemanager)
   - [Loading Language Files](#loading-language-files)
   - [Retrieving Messages](#retrieving-messages)
@@ -22,7 +25,7 @@ The system is designed to simplify the process of adding translations for differ
 
 ### Basic Structure
 
-The `MessageKey` interface allows you to define message keys in a structured, hierarchical way. By creating nested classes, you can mirror the structure of your YAML files and organize message keys logically. 
+The `MessageKey` interface allows you to define message keys in a structured, hierarchical way. By creating nested classes, you can mirror the structure of your YAML files and organize message keys logically.
 
 This hierarchy makes it easier to manage large numbers of messages, and it ensures that your keys are easy to locate both in your code and in the language files.
 
@@ -52,7 +55,7 @@ open class Main : MessageKey {
 - Inside `Gui`, there are further nested classes for different parts of the GUI.
   - `Title` contains keys for titles like `MAIN_BOARD` and `SETTINGS`.
   - `BUTTONS` contains keys for button-related actions like `CLICK` and `HOVER`.
-  
+
 In the corresponding YAML file, you would define these keys like this:
 
 ```yaml
@@ -66,6 +69,38 @@ gui:
 ```
 
 This structure allows you to easily manage and organize your messages in a logical, hierarchical way.
+
+---
+
+## MessageKey Interface Methods
+
+The `MessageKey` interface defines two important methods for handling localized messages: `c()` and `t(Player)`. These methods ensure that there is always a fallback if a localized message is missing or undefined.
+
+### `c()`: Default Message (Fallback)
+
+The `c()` method returns the default message or the key name itself when no localized message is found. This acts as a fallback mechanism, ensuring that if the YAML file does not contain a specific translation for a message, the name of the `MessageKey` class (or object) is returned instead.
+
+```kotlin
+fun c(): TextComponent {
+    return Component.text(this.javaClass.simpleName)
+}
+```
+
+- **Use case**: This method is particularly useful when localization is incomplete or when a message is not defined in the language files. The key name will serve as a placeholder to indicate which message is missing.
+- **Example**: If a `MessageKey` object like `Main.Gui.Title.MAIN_BOARD` is missing from the YAML file, the fallback message will display `"MainBoard"` (or similar, based on class naming conventions).
+
+### `t(Player)`: Localized Message for Players
+
+The `t(Player)` method retrieves a localized message for a given player, based on the language settings of the player's Minecraft client. It first looks for the corresponding message in the YAML file. If the message is not found, it falls back to the key name using the `c()` method.
+
+```kotlin
+fun t(player: Player): TextComponent {
+    return LanguageManager.getMessage(player, this)
+}
+```
+
+- **Use case**: This method is used when you want to send a message to a specific player in their preferred language. It ensures that the correct localized string is retrieved from the `LanguageManager`, providing a player-specific experience.
+- **Example**: If the player has their language set to Japanese and the corresponding translation exists in the YAML file, `t(player)` will return the Japanese translation of `Main.Gui.Title.MAIN_BOARD`. If not, the fallback will be the key name (`"MainBoard"`).
 
 ---
 
@@ -124,7 +159,7 @@ if (missingKeys.isNotEmpty()) {
 
 This helps you maintain complete and consistent localization coverage across all languages.
 
-**Hint: Output to the log is automatic. This means that there is no need to manually output the data to the log.**
+**Hint**: Output to the log is automatic, meaning there’s no need to manually output missing keys to the log.
 
 ---
 
@@ -151,11 +186,3 @@ In this file:
 ### Notes on Key Matching
 - **Case Sensitivity**: All keys in the YAML file should be written in lowercase. The `LanguageManager` automatically converts class names to lowercase for key matching, so mismatched case may result in keys not being found.
 - **Fallback**: If a message is not found for a given key, the `MessageKey` name will be used as the fallback message.
-
----
-
-## Conclusion
-
-The `LanguageManager` and `MessageKey` system provides a clean, structured way to handle both player-specific and system-wide localization in your plugin. With its hierarchical message key definitions and seamless integration with YAML files, you can easily support multiple languages and maintain a high degree of organization for large sets of messages.
-
-Whether you are localizing in-game GUI messages or logging localized messages to the console, this system ensures that all interactions are appropriately translated and consistent across different languages.
