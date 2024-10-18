@@ -118,6 +118,8 @@ val onEnable = handler<PluginEnableEvent.Pre> {
 
 This event system is flexible, allowing you to handle plugin lifecycle events or any custom events you define. The `IEventHandler` interface allows classes to declare that they want to handle events.
 
+**For more information, it is recommended to read the [Beacon](https://github.com/K-Lqrs/Beacon) Wiki.**
+
 ### Example
 
 Here’s an example of handling a custom event within the plugin:
