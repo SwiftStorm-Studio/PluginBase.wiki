@@ -120,11 +120,11 @@ if (missingKeys.isNotEmpty()) {
         logger.warn("Missing key: $key in language file")
     }
 }
-
-**Hint: Output to the log is automatic. This means that there is no need to manually output the data to the log.**
 ```
 
 This helps you maintain complete and consistent localization coverage across all languages.
+
+**Hint: Output to the log is automatic. This means that there is no need to manually output the data to the log.**
 
 ---
 
